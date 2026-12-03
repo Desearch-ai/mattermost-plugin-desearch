@@ -1,0 +1,27 @@
+{
+    "id": "ai.desearch.mattermost.search",
+    "name": "Desearch",
+    "description": "Search the web with /desearch and get private results with source links.",
+    "homepage_url": "https://www.desearch.ai/",
+    "support_url": "https://www.desearch.ai/contact",
+    "icon_path": "assets/desearch.svg",
+    "version": "0.1.0",
+    "min_server_version": "12.1.1",
+    "server": {
+        "executables": {
+            "linux-amd64": "server/dist/plugin-linux-amd64"
+        }
+    },
+    "settings_schema": {
+        "header": "Run /desearch in an allowed channel. Each submitted query goes to Desearch and uses the configured account's API credits.",
+        "settings": [
+            {
+                "key": "AllowedChannelIDs",
+                "display_name": "Allowed channel IDs",
+                "type": "text",
+                "help_text": "Enter Mattermost channel IDs separated by commas or spaces. Leave blank to disable searches everywhere. Anyone who can post in an allowed channel can use the account's Search credits.",
+                "default": ""
+            }
+        ]
+    }
+}
