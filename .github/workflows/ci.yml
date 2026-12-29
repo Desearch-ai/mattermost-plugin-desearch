@@ -35,18 +35,12 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - name: Setup node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: webapp/package-lock.json
-
       - name: Build plugin
         run: make dist
 
       - name: Run server tests
         run: |
-          export MM_TEST_IMAGE="mattermost/mattermost-enterprise-edition:$(jq -r .min_server_version plugin.json)"
+          MM_TEST_IMAGE="mattermost/mattermost-enterprise-edition:$(jq -r .min_server_version plugin.json)"
+          export MM_TEST_IMAGE
           docker pull "$MM_TEST_IMAGE"
           go test ./server/...
